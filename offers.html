@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>موسيقاتي - العروض الخاصة</title>
+<style>
+body { background-color: white; font-family: Arial; margin: 0; padding: 0; }
+.header { background-color: black; color: white; padding: 10px; text-align: center; }
+.header h1 { font-size: 30px; }
+.navbar { background-color: gray; overflow: hidden; text-align: center; padding: 5px; }
+.navbar a { color: white; text-decoration: none; padding: 10px 15px; display: inline-block; font-size: 16px; }
+.navbar a:hover { background-color: darkgray; }
+.navbar a.active { background-color: black; }
+.content { padding: 20px; }
+.offer { background-color: #ffcccc; border: 1px solid red; padding: 15px; margin: 10px 0; }
+.offer h3 { color: red; }
+hr { border: 1px solid #ccc; }
+button { background-color: black; color: white; padding: 8px 20px; border: none; cursor: pointer; }
+button:hover { background-color: gray; }
+.footer { background-color: black; color: white; text-align: center; padding: 10px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+ <h1>موسيقاتي - MOSIQATI</h1>
+ <p>أفضل متجر للآلات الموسيقية في الأردن</p>
+</div>
+
+<div class="navbar">
+ <a href="index.html">الرئيسية</a>
+ <a href="store.html">المتجر</a>
+ <a href="gifts.html">الهدايا</a>
+ <a href="offers.html" class="active">العروض الخاصة</a>
+ <a href="about.html">من نحن</a>
+ <a href="contact.html">تواصل معنا</a>
+ <a href="cart.html">سلة الطلبات</a>
+</div>
+
+<div class="content">
+ <h2>العروض الخاصة</h2>
+ <p>عروض محدودة الوقت لا تفوتها!</p>
+
+ <hr>
+
+ <div class="offer">
+ <h3>خصم 30% على القيثارات</h3>
+ <p>جميع قيثارات الجيتار الكهربائي والأكوستيك</p>
+ <p>السعر القديم: <span style="text-decoration:line-through; color:gray;">399 دينار</span></p>
+ <p>السعر الجديد: <b style="color:red; font-size:20px;">279 دينار</b></p>
+ <button onclick="addToCart('قيثارة فندر - عرض خاص', 279)">أضف للسلة</button>
+ &nbsp;
+ <button onclick="window.location.href='store.html'">تسوق الآن</button>
+ </div>
+
+ <div class="offer">
+ <h3>باقة البيانو - خصم 25%</h3>
+ <p>اشتري كيبورد واحصل على حامل + سماعات مجاناً</p>
+ <p>السعر القديم: <span style="text-decoration:line-through; color:gray;">320 دينار</span></p>
+ <p>السعر الجديد: <b style="color:red; font-size:20px;">240 دينار</b></p>
+ <button onclick="addToCart('باقة البيانو - عرض خاص', 240)">أضف للسلة</button>
+ &nbsp;
+ <button onclick="window.location.href='store.html'">تسوق الآن</button>
+ </div>
+
+ <div class="offer">
+ <h3>طبول تصفية المخزون - خصم 50%!</h3>
+ <p>كمية محدودة جداً - طقم طبول رولاند الإلكتروني</p>
+ <p>السعر القديم: <span style="text-decoration:line-through; color:gray;">360 دينار</span></p>
+ <p>السعر الجديد: <b style="color:red; font-size:20px;">180 دينار</b></p>
+ <button onclick="addToCart('طقم طبول رولاند - عرض خاص', 180)">أضف للسلة</button>
+ &nbsp;
+ <button onclick="window.location.href='store.html'">تسوق الآن</button>
+ </div>
+</div>
+
+<div class="footer">
+ <p>جميع الحقوق محفوظة &copy; 2025 - موسيقاتي MOSIQATI</p>
+ <p>عمان، الأردن</p>
+</div>
+
+<script>
+function addToCart(name, price) {
+ var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+ cart.push({ name: name, price: price });
+ localStorage.setItem('cart', JSON.stringify(cart));
+ alert('تمت إضافة ' + name + ' للسلة!');
+}
+</script>
+</body>
+</html>

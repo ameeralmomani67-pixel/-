@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>موسيقاتي - الهدايا</title>
+<style>
+body { background-color: white; font-family: Arial; margin: 0; padding: 0; }
+.header { background-color: black; color: white; padding: 10px; text-align: center; }
+.header h1 { font-size: 30px; }
+.navbar { background-color: gray; overflow: hidden; text-align: center; padding: 5px; }
+.navbar a { color: white; text-decoration: none; padding: 10px 15px; display: inline-block; font-size: 16px; }
+.navbar a:hover { background-color: darkgray; }
+.navbar a.active { background-color: black; }
+.content { padding: 20px; }
+.gift-box { border: 2px solid orange; padding: 15px; margin: 10px; width: 180px; display: inline-block; text-align: center; vertical-align: top; background-color: lightyellow; }
+hr { border: 1px solid #ccc; }
+button { background-color: black; color: white; padding: 8px 20px; border: none; cursor: pointer; }
+button:hover { background-color: gray; }
+.footer { background-color: black; color: white; text-align: center; padding: 10px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+ <h1>موسيقاتي - MOSIQATI</h1>
+ <p>أفضل متجر للآلات الموسيقية في الأردن</p>
+</div>
+
+<div class="navbar">
+ <a href="index.html">الرئيسية</a>
+ <a href="store.html">المتجر</a>
+ <a href="gifts.html" class="active">الهدايا</a>
+ <a href="offers.html">العروض الخاصة</a>
+ <a href="about.html">من نحن</a>
+ <a href="contact.html">تواصل معنا</a>
+ <a href="cart.html">سلة الطلبات</a>
+</div>
+
+<div class="content">
+ <h2>الهدايا الموسيقية</h2>
+ <p>اختار هدية مميزة لأصدقائك وعيلتك من موسيقاتي</p>
+
+ <hr>
+
+ <div class="gift-box">
+ 
+ <h4>طقم مبتدئ قيثارة</h4>
+ <p>قيثارة + حامل + وتر</p>
+ <p><b>85 دينار</b></p>
+ <button onclick="addToCart('طقم مبتدئ قيثارة', 85)">اشتري الآن</button>
+ </div>
+
+ <div class="gift-box">
+ 
+ <h4>كيبورد للأطفال</h4>
+ <p>كيبورد تعليمي ملون مع 100 نغمة</p>
+ <p><b>35 دينار</b></p>
+ <button onclick="addToCart('كيبورد للأطفال', 35)">اشتري الآن</button>
+ </div>
+
+ <div class="gift-box">
+ 
+ <h4>كوبون هدية</h4>
+ <p>اختار القيمة اللي تبها</p>
+ <p><b>من 20 دينار</b></p>
+ <button onclick="addToCart('كوبون هدية', 20)">اطلب كوبون</button>
+ </div>
+
+ <div class="gift-box">
+ 
+ <h4>صندوق مفاجأة</h4>
+ <p>منتجات موسيقية مختارة بشكل عشوائي</p>
+ <p><b>40 دينار</b></p>
+ <button onclick="addToCart('صندوق مفاجأة', 40)">اطلب الآن</button>
+ </div>
+
+ <hr>
+
+ <p style="color:gray; font-size:13px">* جميع الهدايا تأتي في تغليف أنيق مع بطاقة تهنئة مجانية</p>
+</div>
+
+<div class="footer">
+ <p>جميع الحقوق محفوظة &copy; 2025 - موسيقاتي MOSIQATI</p>
+ <p>عمان، الأردن</p>
+</div>
+
+<script>
+function addToCart(name, price) {
+ var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+ cart.push({ name: name, price: price });
+ localStorage.setItem('cart', JSON.stringify(cart));
+ alert('تمت إضافة ' + name + ' للسلة!');
+}
+</script>
+</body>
+</html>

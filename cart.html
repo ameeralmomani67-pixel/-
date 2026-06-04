@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>موسيقاتي - سلة الطلبات</title>
+<style>
+body { background-color: white; font-family: Arial; margin: 0; padding: 0; }
+.header { background-color: black; color: white; padding: 10px; text-align: center; }
+.header h1 { font-size: 30px; }
+.navbar { background-color: gray; overflow: hidden; text-align: center; padding: 5px; }
+.navbar a { color: white; text-decoration: none; padding: 10px 15px; display: inline-block; font-size: 16px; }
+.navbar a:hover { background-color: darkgray; }
+.navbar a.active { background-color: black; }
+.content { padding: 20px; }
+table { border-collapse: collapse; width: 100%; }
+table, th, td { border: 1px solid black; }
+th, td { padding: 8px; text-align: right; }
+th { background-color: lightgray; }
+hr { border: 1px solid #ccc; }
+button { background-color: black; color: white; padding: 8px 20px; border: none; cursor: pointer; }
+button:hover { background-color: gray; }
+.btn-red { background-color: red; }
+.btn-red:hover { background-color: darkred; }
+.btn-green { background-color: green; }
+.btn-green:hover { background-color: darkgreen; }
+.footer { background-color: black; color: white; text-align: center; padding: 10px; margin-top: 30px; }
+.empty-cart { text-align: center; padding: 40px; color: gray; font-size: 18px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+ <h1>موسيقاتي - MOSIQATI</h1>
+ <p>أفضل متجر للآلات الموسيقية في الأردن</p>
+</div>
+
+<div class="navbar">
+ <a href="index.html">الرئيسية</a>
+ <a href="store.html">المتجر</a>
+ <a href="gifts.html">الهدايا</a>
+ <a href="offers.html">العروض الخاصة</a>
+ <a href="about.html">من نحن</a>
+ <a href="contact.html">تواصل معنا</a>
+ <a href="cart.html" class="active">سلة الطلبات</a>
+</div>
+
+<div class="content">
+ <h2>سلة الطلبات</h2>
+ <p>المنتجات اللي اخترتها</p>
+
+ <hr>
+
+ <div id="cart-content">
+ <!-- يتم ملء السلة عن طريق JavaScript -->
+ </div>
+
+ <hr>
+
+ <div id="cart-summary" style="display:none;">
+ <h3>ملخص الطلب</h3>
+ <table>
+ <tr>
+ <th>البيان</th>
+ <th>المبلغ</th>
+ </tr>
+ <tr>
+ <td>المجموع الفرعي</td>
+ <td id="subtotal">0 دينار</td>
+ </tr>
+ <tr>
+ <td>رسوم التوصيل</td>
+ <td>3 دينار</td>
+ </tr>
+ <tr>
+ <td><b>المجموع الكلي</b></td>
+ <td><b id="total">0 دينار</b></td>
+ </tr>
+ </table>
+
+ <br>
+
+ <button class="btn-red" onclick="clearCart()"> إفراغ السلة</button>
+ &nbsp;&nbsp;
+ <button class="btn-green" onclick="checkout()"> إتمام الطلب</button>
+ </div>
+
+ <div id="order-done" style="display:none; background-color: #ccffcc; border: 2px solid green; padding: 20px; text-align: center;">
+ <h2 style="color:green;"> تم استلام طلبك بنجاح!</h2>
+ <p>سيتم التواصل معك قريباً لتأكيد الطلب والتوصيل.</p>
+ <p>شكراً لتسوقك من موسيقاتي! </p>
+ <br>
+ <button onclick="window.location.href='store.html'">العودة للمتجر</button>
+ </div>
+</div>
+
+<div class="footer">
+ <p>جميع الحقوق محفوظة &copy; 2025 - موسيقاتي MOSIQATI</p>
+ <p>عمان، الأردن</p>
+</div>
+
+<script>
+// تحميل السلة من الذاكرة
+function loadCart() {
+ var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+ var cartContent = document.getElementById('cart-content');
+ var cartSummary = document.getElementById('cart-summary');
+
+ if (cart.length == 0) {
+ cartContent.innerHTML = '<div class="empty-cart"><p> السلة فارغة!</p><p>اذهب للمتجر وأضف منتجات.</p><br><button onclick="window.location.href=\'store.html\'">الذهاب للمتجر</button></div>';
+ cartSummary.style.display = 'none';
+ return;
+ }
+
+ // بناء جدول السلة
+ var html = '<table>';
+ html += '<tr><th>#</th><th>اسم المنتج</th><th>السعر</th><th>حذف</th></tr>';
+
+ var subtotal = 0;
+
+ for (var i = 0; i < cart.length; i++) {
+ subtotal = subtotal + cart[i].price;
+ html += '<tr>';
+ html += '<td>' + (i + 1) + '</td>';
+ html += '<td>' + cart[i].name + '</td>';
+ html += '<td>' + cart[i].price + ' دينار</td>';
+ html += '<td><button class="btn-red" onclick="removeItem(' + i + ')">حذف</button></td>';
+ html += '</tr>';
+ }
+
+ html += '</table>';
+ cartContent.innerHTML = html;
+
+ // تحديث الملخص
+ var total = subtotal + 3;
+ document.getElementById('subtotal').innerHTML = subtotal + ' دينار';
+ document.getElementById('total').innerHTML = total + ' دينار';
+ cartSummary.style.display = 'block';
+}
+
+// حذف منتج من السلة
+function removeItem(index) {
+ var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+ cart.splice(index, 1);
+ localStorage.setItem('cart', JSON.stringify(cart));
+ loadCart();
+}
+
+// إفراغ السلة كلها
+function clearCart() {
+ if (confirm('هل تريد إفراغ السلة؟')) {
+ localStorage.setItem('cart', '[]');
+ loadCart();
+ }
+}
+
+// إتمام الطلب
+function checkout() {
+ if (confirm('هل تريد إتمام الطلب؟')) {
+ localStorage.setItem('cart', '[]');
+ document.getElementById('cart-content').style.display = 'none';
+ document.getElementById('cart-summary').style.display = 'none';
+ document.getElementById('order-done').style.display = 'block';
+ }
+}
+
+// تشغيل عند فتح الصفحة
+loadCart();
+</script>
+</body>
+</html>

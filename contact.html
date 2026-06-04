@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>موسيقاتي - تواصل معنا</title>
+<style>
+body { background-color: white; font-family: Arial; margin: 0; padding: 0; }
+.header { background-color: black; color: white; padding: 10px; text-align: center; }
+.header h1 { font-size: 30px; }
+.navbar { background-color: gray; overflow: hidden; text-align: center; padding: 5px; }
+.navbar a { color: white; text-decoration: none; padding: 10px 15px; display: inline-block; font-size: 16px; }
+.navbar a:hover { background-color: darkgray; }
+.navbar a.active { background-color: black; }
+.content { padding: 20px; }
+input, textarea, select { width: 300px; padding: 5px; margin: 5px 0; display: block; }
+table { border-collapse: collapse; width: 100%; }
+table, th, td { border: 1px solid black; }
+th, td { padding: 8px; text-align: right; }
+th { background-color: lightgray; }
+hr { border: 1px solid #ccc; }
+button { background-color: black; color: white; padding: 8px 20px; border: none; cursor: pointer; }
+button:hover { background-color: gray; }
+.footer { background-color: black; color: white; text-align: center; padding: 10px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+ <h1>موسيقاتي - MOSIQATI</h1>
+ <p>أفضل متجر للآلات الموسيقية في الأردن</p>
+</div>
+
+<div class="navbar">
+ <a href="index.html">الرئيسية</a>
+ <a href="store.html">المتجر</a>
+ <a href="gifts.html">الهدايا</a>
+ <a href="offers.html">العروض الخاصة</a>
+ <a href="about.html">من نحن</a>
+ <a href="contact.html" class="active">تواصل معنا</a>
+ <a href="cart.html">سلة الطلبات</a>
+</div>
+
+<div class="content">
+ <h2>تواصل معنا</h2>
+ <p>يسعدنا سماعك! تواصل معنا بأي طريقة تناسبك.</p>
+
+ <hr>
+
+ <h3>نموذج التواصل</h3>
+
+ <label>الاسم الكامل:</label>
+ <input type="text" placeholder="اكتب اسمك هنا">
+
+ <label>البريد الإلكتروني:</label>
+ <input type="email" placeholder="example@email.com">
+
+ <label>رقم الهاتف:</label>
+ <input type="tel" placeholder="+962 7X XXX XXXX">
+
+ <label>موضوع الرسالة:</label>
+ <select>
+ <option>-- اختر الموضوع --</option>
+ <option>استفسار عن منتج</option>
+ <option>طلب عرض سعر</option>
+ <option>شكوى</option>
+ <option>طلب صيانة</option>
+ <option>أخرى</option>
+ </select>
+
+ <label>رسالتك:</label>
+ <textarea rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+
+ <br>
+ <button onclick="sendMsg()">إرسال الرسالة</button>
+
+ <div id="msg-sent" style="display:none; color:green; font-weight:bold; margin-top:10px;">
+ تم إرسال رسالتك بنجاح! سنرد عليك خلال 24 ساعة.
+ </div>
+
+ <hr>
+
+ <h3>معلومات التواصل</h3>
+ <table>
+ <tr><th>طريقة التواصل</th><th>التفاصيل</th></tr>
+ <tr><td>العنوان</td><td>شارع الرينبو، وسط البلد، عمان</td></tr>
+ <tr><td>الهاتف</td><td>+962 6 XXX XXXX</td></tr>
+ <tr><td>واتساب</td><td>+962 79 XXX XXXX</td></tr>
+ <tr><td>الإيميل</td><td>info@mosiqati.jo</td></tr>
+ <tr><td>ساعات العمل</td><td>السبت - الخميس: 10 صباحاً - 9 مساءً</td></tr>
+ </table>
+</div>
+
+<div class="footer">
+ <p>جميع الحقوق محفوظة &copy; 2025 - موسيقاتي MOSIQATI</p>
+ <p>عمان، الأردن</p>
+</div>
+
+<script>
+function sendMsg() {
+ document.getElementById('msg-sent').style.display = 'block';
+}
+</script>
+</body>
+</html>
